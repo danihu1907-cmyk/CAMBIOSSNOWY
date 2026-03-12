@@ -1,0 +1,83 @@
+<div class="offcanvas offcanvas-end"
+     [class.show]="visible"
+     tabindex="-1"
+     style="visibility: visible;"
+     *ngIf="visible">
+
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title fw-semibold">
+      {{ mode === 'create' ? 'Agregar Producto' : 'Actualizar Producto' }}
+    </h5>
+    <button type="button"
+            class="btn-close"
+            (click)="onClose()">
+    </button>
+  </div>
+
+  <div class="offcanvas-body">
+    <form (ngSubmit)="onSubmit()">
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Nombre</label>
+        <input type="text"
+               class="form-control"
+               [(ngModel)]="product.nombre"
+               name="nombre"
+               required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Descripción</label>
+        <textarea class="form-control"
+                  [(ngModel)]="product.descripcion"
+                  name="descripcion"
+                  rows="3"
+                  required>
+        </textarea>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Precio</label>
+        <input type="number"
+               class="form-control"
+               [(ngModel)]="product.precio"
+               name="precio"
+               required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Cantidad</label>
+        <input type="number"
+               class="form-control"
+               [(ngModel)]="product.cantidad"
+               name="cantidad"
+               required>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Imagen</label>
+        <input type="file"
+               class="form-control"
+               (change)="onFileSelected($event)">
+      </div>
+
+      <div *ngIf="product.imagenUrl" class="mb-3">
+        <img [src]="product.imagenUrl"
+             width="120"
+             class="rounded">
+      </div>
+
+      <button type="submit"
+              class="btn btn-primary w-100">
+        {{ mode === 'create' ? 'Agregar' : 'Actualizar' }}
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<div class="offcanvas-backdrop fade show"
+     *ngIf="visible"
+     (click)="onClose()">
+</div>
+

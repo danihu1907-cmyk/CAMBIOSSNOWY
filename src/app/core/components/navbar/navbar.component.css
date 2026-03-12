@@ -1,0 +1,82 @@
+#imagen {
+  width: 50px;
+  height: auto;
+  margin: 10px 0;
+  display: block;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.barra-lateral {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 250px;
+  padding: 20px 14px;
+  background: var(--color-barra-lateral);
+  transition: var(--tran-03);
+  z-index: 1050;
+}
+
+.menu-barra {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 55px);
+  justify-content: space-between;
+}
+
+.enlaces-menu {
+  list-style: none;
+}
+
+.enlace-nav {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.barra-lateral .icon {
+  min-width: 60px;
+  font-size: 20px;
+}
+
+.barra-lateral .texto {
+  color: var(--color-texto);
+  font-size: 17px;
+  font-weight: 500;
+  transition: var(--tran-03);
+}
+
+.barra-lateral li a {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--color-texto);
+  transition: var(--tran-03);
+  padding: 10px;
+}
+
+.barra-lateral li a:hover {
+  background-color: var(--color-fondo);
+  color: var(--color-barra-lateral);
+  border: 2px solid var(--color-barra-lateral);
+}
+
+.barra-lateral li a:hover .icon,
+.barra-lateral li a:hover .texto {
+  color: var(--color-barra-lateral);
+}
+
+.barra-lateral .contenido-inferior {
+  margin-top: auto;
+}
+
+#cambiar_usuario {
+  border: none;
+  outline: none;
+}
